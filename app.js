@@ -892,6 +892,9 @@
       const payload = await response.json().catch(() => null);
       const plans = payload?.plans || {};
       const availability = { monthly: payload?.availability?.monthly !== false, annual: payload?.availability?.annual === true };
+      // Venda do LipeX Pass controlada por lipex_pass_plan_availability: sem plano à venda, a seção fica oculta
+      // (o <body> já começa com pass-sales-off; só reaparece quando o backend confirma um plano ligado).
+      document.body.classList.toggle("pass-sales-off", !(availability.monthly || availability.annual));
       for (const plan of ["monthly", "annual"]) {
         const button = document.querySelector(`[data-pass-plan="${plan}"]`);
         const card = button?.closest(".lipex-pass-card");
@@ -1762,4 +1765,6 @@
 
   initSiteAnimations();
   initializeAuth();
+  // Antes só era chamada após um checkout Paddle concluído; sem isto o site nunca lia a disponibilidade dos planos.
+  loadPublicPassPrices();
 })();
