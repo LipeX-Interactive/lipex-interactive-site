@@ -8,12 +8,14 @@
     status.classList.remove('error'); retry.hidden = true;
     if (!/^txn_[A-Za-z0-9_-]+$/.test(transactionId)) return fail('A transação do Paddle é inválida ou não foi informada. Volte ao Launcher e tente novamente.');
     const config = window.LIPEX_CONFIG || {};
-    const token = String(config.PADDLE_SANDBOX_CLIENT_TOKEN || '').trim();
-    if (String(config.PADDLE_CHECKOUT_MODE || '').toLowerCase() !== 'sandbox' || !token.startsWith('test_')) return fail('O checkout Paddle Sandbox não está configurado neste site.');
+    const mode = String(config.PADDLE_CHECKOUT_MODE || '').toLowerCase();
+    const live = mode === 'production';
+    const token = String((live ? config.PADDLE_PRODUCTION_CLIENT_TOKEN : config.PADDLE_SANDBOX_CLIENT_TOKEN) || '').trim();
+    if (!(live ? token.startsWith('live_') : mode === 'sandbox' && token.startsWith('test_'))) return fail('O checkout Paddle não está configurado neste site.');
     if (!window.Paddle) return fail('Não foi possível carregar o Paddle. Verifique sua conexão e tente novamente.');
     try {
       if (!initialized) {
-        window.Paddle.Environment.set('sandbox');
+        if (!live) window.Paddle.Environment.set('sandbox');
         window.Paddle.Initialize({ token, eventCallback(event) {
           const name = String(event?.name || '');
           if (name === 'checkout.completed') status.textContent = 'Pagamento confirmado. O LipeX Launcher liberará o acesso após a confirmação do servidor.';
@@ -22,7 +24,7 @@
         initialized = true;
       }
       status.textContent = 'Abrindo o checkout oficial do Paddle…';
-      window.Paddle.Checkout.open({ transactionId, settings: { displayMode:'overlay', theme:'dark', locale:'pt' } });
+      window.Paddle.Checkout.open({ transactionId, settings: { displayMode:'overlay', theme:'dark', locale: String(navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en' } });
     } catch (error) { fail(`Não foi possível abrir o checkout do Paddle: ${error?.message || error}`); }
   };
   retry.addEventListener('click', open);

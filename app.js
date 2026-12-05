@@ -95,6 +95,7 @@
   let pendingDirectCheckout = null;
   let pendingPassPlan = null;
   let pendingPassCurrency = null;
+  let pendingDirectCurrency = null;
   let pendingManagePass = false;
   let paddleInitialized = false;
   let activePaddleCheckoutButton = null;
@@ -120,7 +121,10 @@
     const requestedManage = String(params.get("manage") || "").trim().toLowerCase();
     const requestedCurrency = String(params.get("currency") || "").trim().toUpperCase();
 
-    if (requestedProduct) pendingDirectCheckout = requestedProduct;
+    if (requestedProduct) {
+      pendingDirectCheckout = requestedProduct;
+      if (requestedCurrency === "BRL" || requestedCurrency === "USD") pendingDirectCurrency = requestedCurrency;
+    }
     if (requestedPass === "monthly" || requestedPass === "annual") {
       pendingPassPlan = requestedPass;
       if (requestedCurrency === "BRL" || requestedCurrency === "USD") {
@@ -139,7 +143,7 @@
     params.delete("pass");
     params.delete("manage");
     params.delete("source");
-    if (pendingPassCurrency) params.delete("currency");
+    if (pendingPassCurrency || pendingDirectCurrency) params.delete("currency");
     const nextQuery = params.toString();
     const nextUrl = window.location.pathname + (nextQuery ? `?${nextQuery}` : "") + window.location.hash;
     window.history.replaceState({}, "", nextUrl);
@@ -202,7 +206,11 @@
       return;
     }
 
+    if (pendingDirectCurrency && window.LipexCurrency?.setCurrency) {
+      window.LipexCurrency.setCurrency(pendingDirectCurrency, true);
+    }
     pendingDirectCheckout = null;
+    pendingDirectCurrency = null;
     window.setTimeout(() => matchingButton.click(), 80);
   }
 
@@ -1005,15 +1013,22 @@
     });
   }
 
+  // Modo do Paddle: "production" (venda real em USD) só com token público live_; "sandbox" só com test_.
+  function paddleCheckoutMode() {
+    const mode = String(config.PADDLE_CHECKOUT_MODE || "disabled").toLowerCase();
+    if (mode === "production" && String(config.PADDLE_PRODUCTION_CLIENT_TOKEN || "").trim().startsWith("live_")) return "production";
+    if (mode === "sandbox" && String(config.PADDLE_SANDBOX_CLIENT_TOKEN || "").trim().startsWith("test_")) return "sandbox";
+    return "disabled";
+  }
+
   function initializePaddleSandbox() {
     if (paddleInitialized) return true;
 
-    const mode = String(config.PADDLE_CHECKOUT_MODE || "disabled").toLowerCase();
-    const token = String(config.PADDLE_SANDBOX_CLIENT_TOKEN || "").trim();
+    const mode = paddleCheckoutMode();
+    const token = String((mode === "production" ? config.PADDLE_PRODUCTION_CLIENT_TOKEN : config.PADDLE_SANDBOX_CLIENT_TOKEN) || "").trim();
 
-    if (mode !== "sandbox") return false;
-    if (!token.startsWith("test_")) {
-      console.error("LipeX: PADDLE_SANDBOX_CLIENT_TOKEN não configurado.");
+    if (mode === "disabled") {
+      console.error("LipeX: checkout Paddle não configurado.");
       return false;
     }
     if (!window.Paddle) {
@@ -1022,7 +1037,7 @@
     }
 
     try {
-      window.Paddle.Environment.set("sandbox");
+      if (mode === "sandbox") window.Paddle.Environment.set("sandbox");
       window.Paddle.Initialize({
         token,
         eventCallback(event) {
@@ -1382,12 +1397,12 @@
         const selectedCurrency = window.LipexCurrency?.getCurrency?.() || "BRL";
         const isPaddle = selectedCurrency === "USD";
         const checkoutFunction = isPaddle
-          ? "create-checkout-paddle"
+          ? (paddleCheckoutMode() === "production" ? "create-checkout-paddle-prod" : "create-checkout-paddle")
           : "create-checkout-prod";
 
         if (isPaddle && !initializePaddleSandbox()) {
           throw new Error(
-            tr("O checkout internacional de teste ainda não está disponível nesta página.")
+            tr("O pagamento internacional ainda não está disponível nesta página.")
           );
         }
 
@@ -1444,7 +1459,7 @@
 
   async function openPassCheckout(plan, currency, button) {
     const isBrl = currency === "BRL";
-    if (!isBrl && !initializePaddleSandbox()) throw new Error(tr("O checkout do LipeX Pass ainda não está disponível nesta página."));
+    if (!isBrl && (paddleCheckoutMode() !== "sandbox" || !initializePaddleSandbox())) throw new Error(tr("O checkout do LipeX Pass ainda não está disponível nesta página."));
     setLoading(button, true, tr("Abrindo checkout..."));
     const functionName = isBrl ? "create-checkout-mercadopago-pass-test" : "create-checkout-paddle-pass";
     const { data, error } = await supabaseClient.functions.invoke(functionName, { body: { plan } });

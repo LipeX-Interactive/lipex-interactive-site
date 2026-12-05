@@ -8,9 +8,15 @@ window.LIPEX_CONFIG = {
   // Paddle Sandbox: client-side token público, usado somente pelo Paddle.js.
   PADDLE_SANDBOX_CLIENT_TOKEN: "test_704d5c3415493dafd10b8c9fa90",
 
-  // Enquanto estivermos testando: BRL continua no Mercado Pago e USD abre
-  // o checkout Paddle Sandbox via create-checkout-paddle.
-  PADDLE_CHECKOUT_MODE: "sandbox",
+  // Paddle PRODUÇÃO: client-side token público (começa com "live_"), do painel LIVE do Paddle.
+  // Vazio = venda real em USD desligada.
+  PADDLE_PRODUCTION_CLIENT_TOKEN: "",
+
+  // "sandbox": USD abre o Paddle de teste (create-checkout-paddle).
+  // "disabled": site só em BRL (seletor de moeda oculto).
+  // "production": USD abre o Paddle real (create-checkout-paddle-prod); exige o token live_ acima.
+  // BRL sempre usa o Mercado Pago de produção.
+  PADDLE_CHECKOUT_MODE: "disabled",
 
   // Mantido apenas como compatibilidade com builds anteriores.
   STRIPE_CHECKOUT_MODE: "disabled"

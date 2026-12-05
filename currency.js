@@ -4,7 +4,10 @@
   const qs = new URLSearchParams(window.location.search);
   const requestedCurrency = String(qs.get("currency") || "").toUpperCase();
   const requestedLanguage = String(qs.get("lang") || "").toLowerCase();
-  let currentCurrency = requestedCurrency === "USD" ? "USD" : requestedCurrency === "BRL" ? "BRL" : (localStorage.getItem(STORAGE_KEY) === "USD" ? "USD" : "BRL");
+  // Venda em USD só quando o Paddle estiver ligado em config.js; senão o site fica só em BRL (Mercado Pago).
+  const usdEnabled = ["sandbox", "production"].includes(String(window.LIPEX_CONFIG?.PADDLE_CHECKOUT_MODE || "").toLowerCase());
+  document.documentElement.classList.toggle("usd-off", !usdEnabled);
+  let currentCurrency = !usdEnabled ? "BRL" : requestedCurrency === "USD" ? "USD" : requestedCurrency === "BRL" ? "BRL" : (localStorage.getItem(STORAGE_KEY) === "USD" ? "USD" : "BRL");
 
   if (requestedLanguage === "pt" || requestedLanguage === "en") {
     window.LipexI18n?.setLanguage?.(requestedLanguage);
@@ -35,7 +38,7 @@
     });
   }
   function setCurrency(currency, persist = true) {
-    currentCurrency = String(currency).toUpperCase() === "USD" ? "USD" : "BRL";
+    currentCurrency = usdEnabled && String(currency).toUpperCase() === "USD" ? "USD" : "BRL";
     if (persist) localStorage.setItem(STORAGE_KEY, currentCurrency);
     applyCurrency();
     window.dispatchEvent(new CustomEvent("lipex:currencychange", { detail: { currency: currentCurrency } }));

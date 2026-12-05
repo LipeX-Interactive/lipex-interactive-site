@@ -1607,3 +1607,5 @@ body.annual-pass-enabled .lipex-pass-card[data-plan-card="annual"]{display:flex!
 /* LipeX Pass fora de venda (lipex_pass_plan_availability): esconde a oferta; assinantes existentes ainda veem "Sua assinatura". */
 body.pass-sales-off #lipex-pass,body.pass-sales-off a[href="#lipex-pass"],body.pass-sales-off #pass-view-plans,body.pass-sales-off #pass-change-plan{display:none!important}
 body.pass-sales-off .pass-account-section:has(#pass-account-details[hidden]){display:none!important}
+
+html.usd-off .currency-wrap{display:none!important}
