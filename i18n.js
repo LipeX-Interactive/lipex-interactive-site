@@ -362,11 +362,6 @@
     "O Paddle confirmou o checkout. A licença é liberada automaticamente pelo servidor após o webhook de pagamento. Atualize o LipeX Launcher em alguns instantes.": "Paddle confirmed the checkout. The license is enabled automatically by the server after the payment webhook. Refresh the LipeX Launcher in a few moments.",
     "Pagamento concluído. A licença será liberada automaticamente no launcher.": "Payment completed. The license will be enabled automatically in the launcher.",
     "O Paddle não retornou uma transação válida.": "Paddle did not return a valid transaction.",
-  };
-
-  const TITLES = {
-    "LipeX Interactive Games": "LipeX Interactive Games",
-    "Messi vs Ronaldo | LipeX Interactive Games": "Messi vs Ronaldo | LipeX Interactive Games",
     "Clean a Slime Simulator": "Clean a Slime Simulator",
     "SIMULAÇÃO 3D": "3D SIMULATION",
     "V1": "V1",
@@ -377,6 +372,13 @@
     "Rodo, lavadora, robô, super robô e esponja": "Squeegee, pressure washer, robot, super robot and sponge",
     "Presentes adicionam ou removem slime: chuva, balão, dilúvio, meteoros, buraco negro": "Gifts add or remove slime: rain, balloon, flood, meteors, black hole",
     "Roleta de ferramentas, prisão e MVPs da LIVE no fim de cada rodada": "Tool roulette, jail and LIVE MVPs at the end of each round",
+    "Posso comprar de fora do Brasil?": "Can I buy from outside Brazil?",
+    "Sim. Os preços são em reais (BRL) e o checkout do Mercado Pago aceita cartões internacionais Visa, Mastercard e American Express. O seu banco converte o valor para a sua moeda e pode cobrar uma tarifa de compra internacional.": "Yes. Prices are in Brazilian reais (BRL) and the Mercado Pago checkout accepts international Visa, Mastercard and American Express cards. Your bank converts the amount to your currency and may charge a foreign transaction fee.",
+  };
+
+  const TITLES = {
+    "LipeX Interactive Games": "LipeX Interactive Games",
+    "Messi vs Ronaldo | LipeX Interactive Games": "Messi vs Ronaldo | LipeX Interactive Games",
     "Clean a Slime Simulator | LipeX Interactive Games": "Clean a Slime Simulator | LipeX Interactive Games",
     "Android vs iPhone | LipeX Interactive Games": "Android vs iPhone | LipeX Interactive Games",
     "Termos de Uso — LipeX Interactive": "Terms of Use — LipeX Interactive",

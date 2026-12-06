@@ -1609,3 +1609,6 @@ body.pass-sales-off #lipex-pass,body.pass-sales-off a[href="#lipex-pass"],body.p
 body.pass-sales-off .pass-account-section:has(#pass-account-details[hidden]){display:none!important}
 
 html.usd-off .currency-wrap{display:none!important}
+
+/* Aviso para compradores de fora do Brasil: só aparece no site em inglês */
+.intl-pay-note{display:none}html[lang="en"] .intl-pay-note{display:block;margin:10px 0 0;color:#8a97a8;font-size:12px;line-height:1.5;max-width:640px}
