@@ -1611,7 +1611,7 @@ body.pass-sales-off .pass-account-section:has(#pass-account-details[hidden]){dis
 html.usd-off .currency-wrap{display:none!important}
 
 /* Aviso para compradores de fora do Brasil: só aparece no site em inglês */
-.intl-pay-note{display:none}html[lang="en"] .intl-pay-note{display:block;margin:10px 0 0;color:#8a97a8;font-size:12px;line-height:1.5;max-width:640px}
+.intl-pay-note{display:none}html[lang="en"] .intl-pay-note{display:flex;gap:10px;align-items:flex-start;margin:14px 0 14px;padding:12px 14px;border:1px solid rgba(255,193,7,.45);border-left:4px solid #ffc107;border-radius:10px;background:rgba(255,193,7,.09);color:#f3e6bf;font-size:13.5px;font-weight:600;line-height:1.5;max-width:680px}html[lang="en"] .intl-pay-note::before{content:"\26A0\FE0F";font-size:18px;line-height:1.2;flex:none}
 .usd-approx{color:#8a97a8;font-size:.8em;font-weight:600;white-space:nowrap;align-self:center;cursor:help}
 .usd-approx[hidden]{display:none}
 .product-price-currency-row .usd-approx{font-size:15px}
