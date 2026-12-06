@@ -1612,3 +1612,6 @@ html.usd-off .currency-wrap{display:none!important}
 
 /* Aviso para compradores de fora do Brasil: só aparece no site em inglês */
 .intl-pay-note{display:none}html[lang="en"] .intl-pay-note{display:block;margin:10px 0 0;color:#8a97a8;font-size:12px;line-height:1.5;max-width:640px}
+.usd-approx{color:#8a97a8;font-size:.8em;font-weight:600;white-space:nowrap;align-self:center;cursor:help}
+.usd-approx[hidden]{display:none}
+.product-price-currency-row .usd-approx{font-size:15px}
