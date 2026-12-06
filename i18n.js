@@ -151,6 +151,7 @@
     "Uma rivalidade conhecida pelo público transformada em um duelo visual interativo entre Android e iPhone, com personagens, placar e efeitos durante a LIVE.": "A familiar rivalry transformed into an interactive Android vs iPhone visual duel with characters, scoreboards and effects during the LIVE.",
     "Preço da licença": "License price",
     "Compra vinculada à sua conta LipeX": "Purchase linked to your LipeX account",
+    "Indisponível no momento": "Currently unavailable",
     "Comprar agora": "Buy now",
     "Assistir Gameplay": "Watch Gameplay",
     "Após a confirmação do pagamento, a licença aparece no launcher.": "After payment is confirmed, the license appears in the launcher.",

@@ -114,6 +114,7 @@
 
   launcherHandoffExpected = new URLSearchParams(String(window.location.hash || "").replace(/^#/, "")).has("handoff");
 
+  const UNAVAILABLE_PRODUCTS = new Set(["messi-vs-ronaldo", "android-vs-iphone"]);
   function captureDirectCheckoutRequest() {
     const params = new URLSearchParams(window.location.search);
     const requestedProduct = String(params.get("checkout") || "").trim();
@@ -121,7 +122,8 @@
     const requestedManage = String(params.get("manage") || "").trim().toLowerCase();
     const requestedCurrency = String(params.get("currency") || "").trim().toUpperCase();
 
-    if (requestedProduct) {
+    // Jogos fora de venda (products.active=false no banco): o link ?checkout= não abre compra.
+    if (requestedProduct && !UNAVAILABLE_PRODUCTS.has(requestedProduct)) {
       pendingDirectCheckout = requestedProduct;
       if (requestedCurrency === "BRL" || requestedCurrency === "USD") pendingDirectCurrency = requestedCurrency;
     }

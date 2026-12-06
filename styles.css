@@ -1615,3 +1615,6 @@ html.usd-off .currency-wrap{display:none!important}
 .usd-approx{color:#8a97a8;font-size:.8em;font-weight:600;white-space:nowrap;align-self:center;cursor:help}
 .usd-approx[hidden]{display:none}
 .product-price-currency-row .usd-approx{font-size:15px}
+
+.buy-unavailable{display:inline-flex;align-items:center;justify-content:center;opacity:.55;cursor:not-allowed;background:#2a3140!important;color:#c9d1dc!important;box-shadow:none!important;pointer-events:none}
+.product-price-box:has(.buy-unavailable) .intl-pay-note,.product-price-box:has(.buy-unavailable) .product-note,.product-price-box:has(.buy-unavailable) .usd-approx{display:none!important}
