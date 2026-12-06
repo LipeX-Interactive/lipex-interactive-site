@@ -1393,6 +1393,7 @@
       }
 
       const productSlug = button.dataset.buyProduct;
+      if (UNAVAILABLE_PRODUCTS.has(productSlug)) { showToast(tr("Indisponível no momento"), "info"); return; }
       setLoading(button, true, tr("Abrindo checkout..."));
 
       try {

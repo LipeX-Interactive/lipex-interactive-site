@@ -262,7 +262,7 @@
       const v = card.querySelector('.game-version'); if (v) v.textContent=version;
       const play = card.querySelector('.media-play'); if (play && item.gameplay_url) play.href=String(item.gameplay_url);
       const tags = card.querySelectorAll('.game-topline span'); if(tags[0])tags[0].textContent=tag1;if(tags[1])tags[1].textContent=tag2;
-      const title = card.querySelector('.game-content h3'); if(title)title.textContent=name;
+      const title = card.querySelector('.game-content h3'); if(title)title.textContent=name; card.setAttribute('aria-label', name);
       const description = card.querySelector('.game-content > p'); if(description)description.textContent=desc;
       const price = card.querySelector('[data-price-brl][data-price-usd]'); if(price){price.dataset.priceBrl=String(Number(item.price_brl)||0);price.dataset.priceUsd=String(Number(item.price_usd)||0);}
       const buy = card.querySelector('[data-buy-product]'); if(buy && item.product_slug) buy.dataset.buyProduct=String(item.product_slug);
