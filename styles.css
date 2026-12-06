@@ -135,7 +135,7 @@ main,.site-header,.footer{position:relative;z-index:1}
 .centered-heading{text-align:center;max-width:760px;margin-left:auto;margin-right:auto}.centered-heading .eyebrow{justify-content:center}.centered-heading p{max-width:640px;margin:15px auto 0}.centered-heading.compact{max-width:650px}
 
 .catalog{padding-top:118px}
-.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .game-card{border:1px solid #1b232d;border-radius:20px;overflow:hidden;background:#07090c;box-shadow:0 25px 70px rgba(0,0,0,.28);transition:.25s ease}.game-card:hover{transform:translateY(-3px);border-color:#2a3949}
 .game-media{aspect-ratio:16/9;position:relative;overflow:hidden;background:#080b0f}.game-media>img{width:100%;height:100%;object-fit:cover;transition:.45s ease}.game-card:hover .game-media>img{transform:scale(1.025)}
 .media-gradient{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.05) 55%,rgba(3,4,5,.86) 100%)}
